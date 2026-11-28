@@ -65,6 +65,7 @@ version = "1"
   password = "${RESTIC_PASSWORD}"
   initialize = true
   cache-dir = "/tmp/restic-cache"
+  lock-wait = "2h"
 ${PROMETHEUS_TOML}
 
 [default.backup]
@@ -77,6 +78,12 @@ $([ -n "$TOML_EXCLUDES" ] && printf '  exclude = [%s]\n' "$TOML_EXCLUDES")
 [default.retention]
 $(printf "$RETENTION_TOML")
   prune = true
+
+[default.check]
+  read-data-subset = "5%"
+  schedule = "Sun *-*-* 05:00:00"
+  schedule-permission = "system"
+  run-after-fail = ["/hooks/on-backup-fail.sh"]
 
 TOML
 

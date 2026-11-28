@@ -5,7 +5,8 @@
 ERROR=$(printf '%s' "${ERROR_STDERR:-unknown}" | tr -d '\n\r' | sed 's/"/\\"/g')
 
 PAYLOAD=$(printf \
-  '{"embeds":[{"title":":x: Restic backup failed","color":15158332,"fields":[{"name":"Host","value":"`%s`","inline":true},{"name":"Profile","value":"`%s`","inline":true},{"name":"Exit Code","value":"`%s`","inline":true},{"name":"Error","value":"```%s```","inline":false}]}]}' \
+  '{"embeds":[{"title":":x: Restic %s failed","color":15158332,"fields":[{"name":"Host","value":"`%s`","inline":true},{"name":"Profile","value":"`%s`","inline":true},{"name":"Exit Code","value":"`%s`","inline":true},{"name":"Error","value":"```%s```","inline":false}]}]}' \
+  "${PROFILE_COMMAND:-backup}" \
   "$HOSTNAME" \
   "${PROFILE_NAME:-default}" \
   "${ERROR_EXIT_CODE:-unknown}" \
