@@ -66,3 +66,32 @@ services:
       com.centurylinklabs.watchtower.enable: "true"
       prometheus.io/scrape: "true"
       prometheus.io/port: "9100"
+
+  reboot-required:
+    image: alpine:latest
+    container_name: reboot-required
+    restart: unless-stopped
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        while true; do
+          if [ -f /host/run/reboot-required ]; then v=1; else v=0; fi
+          echo "node_reboot_required $$v" > /textfile.d/reboot_required.prom.tmp
+          mv /textfile.d/reboot_required.prom.tmp /textfile.d/reboot_required.prom
+          sleep 300
+        done
+    deploy:
+      resources:
+        limits:
+          cpus: "0.05"
+          memory: 16M
+    volumes:
+      - "/run:/host/run:ro"
+      - "/var/lib/node_exporter/textfile_collector:/textfile.d"
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
