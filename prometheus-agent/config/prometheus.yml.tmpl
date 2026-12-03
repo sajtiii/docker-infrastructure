@@ -1,7 +1,7 @@
 global:
   scrape_interval: "${PROMETHEUS_SCRAPE_INTERVAL}"
   external_labels:
-    host: "${HOSTNAME}"
+    machine: "${HOSTNAME}"
 
 remote_write:
   - url: "${PROMETHEUS_REMOTE_WRITE_URL}"
@@ -34,6 +34,13 @@ scrape_configs:
     docker_sd_configs:
       - host: unix:///var/run/docker.sock
         match_first_network: false
+    # node_uname_info's own machine (CPU arch) would block the machine external label
+    metric_relabel_configs:
+      - source_labels: [machine]
+        regex: (.+)
+        target_label: exported_machine
+      - regex: machine
+        action: labeldrop
     authorization:
       credentials: "public"
     relabel_configs:
