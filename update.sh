@@ -48,6 +48,10 @@ if [ "$MONITORING_ENABLED" = "true" ]; then
   require_env PROMETHEUS_REMOTE_WRITE_PASSWORD
   echo "Starting monitoring containers..."
   envsubst < prometheus-agent/config/prometheus.yml.tmpl > prometheus-agent/config/prometheus.yml
+  # Docker daemon metrics need metrics-addr in daemon.json; TrueNAS manages its own Docker config
+  if [ "${DOCKER_METRICS_ENABLED:-true}" != "true" ]; then
+    sed -i "/^  - job_name: 'docker'$/,/^$/d" prometheus-agent/config/prometheus.yml
+  fi
   chown 65534:899 prometheus-agent/config/prometheus.yml
   chmod 755 prometheus-agent/config/prometheus.yml
   export PROMETHEUS_CONFIG_HASH=$(filehash prometheus-agent/config/prometheus.yml)

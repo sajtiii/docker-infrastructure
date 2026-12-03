@@ -14,6 +14,8 @@ services:
     privileged: true
     command:
       - --docker_only=true
+      # Default 1s re-reads every cgroup each second (fatty burst into its 1 CPU limit); 15s = scrape interval
+      - --housekeeping_interval=15s
       - --store_container_labels=false
       - --disable_metrics=advtcp,cpu_topology,cpuset,disk,hugetlb,memory_numa,process,referenced_memory,resctrl,sched,tcp,udp
     memswap_limit: 512M
