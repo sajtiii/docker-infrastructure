@@ -35,6 +35,7 @@ compose_handle() {
 
 export TZ DATA_DIR
 export HOSTNAME=$(hostname)
+export HOST_FQDN=$(hostname -f)
 
 compose_handle autoheal false
 
