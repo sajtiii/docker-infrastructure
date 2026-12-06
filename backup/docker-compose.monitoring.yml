@@ -17,6 +17,7 @@ services:
     command:
       - "--persistence.file=/data/metrics"
       - "--persistence.interval=5m"
+      - "--log.format=json"
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:9091/-/healthy"]
       interval: 15s

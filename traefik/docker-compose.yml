@@ -42,6 +42,7 @@ services:
       timeout: 2s
       retries: 3
     command:
+      - "--log.format=json"
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       # - "--accesslog=true"
